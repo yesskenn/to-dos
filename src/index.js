@@ -1,5 +1,5 @@
 import "./styles.css";
-import { tasksGrid, taskForm, sidebar, createNewTaskBtn, newProjectBtn, newProjectForm, foldersDropDown, folderNameInput, renderTaskObj, headerAddTaskBtn, headerViewAllTasksBtn, headerAddProjectBtn } from "./DOM.js";
+import { tasksGrid, taskForm, sidebar, createNewTaskBtn, newProjectBtn, newProjectForm, foldersDropDown, folderNameInput, renderTaskObj } from "./DOM.js";
 import { projectFolders, createFolder, addNewFolder } from "./project-tab-logic.js"
 
 export const tasksArray = [];
@@ -41,7 +41,7 @@ console.log(tasksArray);
 createNewTaskBtn.addEventListener("click", () => {
     taskForm.style.display = "flex";
     sidebar.appendChild(taskForm);
-    document.getElementById('task-form').reset();
+    taskForm.reset();
 
 })
 
@@ -62,6 +62,8 @@ submitTaskButton.addEventListener("click", (e) => {
 tasksArray.push(newUserTask);
 renderTask(newUserTask);
 updateTaskId();
+ taskForm.style.display = "none";
+
 });
 
 
@@ -101,6 +103,7 @@ newProjectForm.addEventListener("submit", (e) => {
     foldersDropDown.appendChild(newOption);
 
     console.log(projectFolders);
+    newProjectForm.style.display = "none";
 
     });
 

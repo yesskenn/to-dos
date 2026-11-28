@@ -142,11 +142,11 @@ header{
 }
 
 
-#projects-grid {
+#tasks-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  border: solid 3px magenta;
-  grid-area: tabs;
+    grid-area: tabs;
+    gap: 2em;
 
 
  }
@@ -189,7 +189,7 @@ header{
 
 
 @media screen and (max-width: 800px){
-    #project-grid {
+    #tasks-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     grid-template-rows: repeat(auto-fit, minmax(3, 1fr));

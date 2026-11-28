@@ -1,16 +1,16 @@
-import { tasksArray, renderTask } from "./index.js";
+import { tasksArray } from "./index.js";
 
 //NAV
 
 export const headerAddTaskBtn = document.querySelector("#head-task");
 export const headerAddProjectBtn = document.querySelector("#head-project");
 export const headerViewAllTasksBtn = document.querySelector("#head-all-tasks");
-
+export const sideCompleted = document.querySelector("#side-completed");
+export const sideAllTasks = document.querySelector("#side-allTasks");
 
 // SIDEBAR BUTTONS AND FORMS
 
 export const newProjectBtn = document.querySelector("#new-project");
-
 export const newProjectForm = document.querySelector("#new-project-form");
 
 
