@@ -2,9 +2,7 @@ import { tasksArray } from "./index.js";
 
 //NAV
 
-export const headerAddTaskBtn = document.querySelector("#head-task");
-export const headerAddProjectBtn = document.querySelector("#head-project");
-export const headerViewAllTasksBtn = document.querySelector("#head-all-tasks");
+
 export const sideCompleted = document.querySelector("#side-completed");
 export const sideAllTasks = document.querySelector("#side-allTasks");
 
@@ -12,10 +10,15 @@ export const sideAllTasks = document.querySelector("#side-allTasks");
 
 export const newProjectBtn = document.querySelector("#new-project");
 export const newProjectForm = document.querySelector("#new-project-form");
-
+export const modals = document.querySelectorAll('.modal');
+export const closeProjectBtn = document.querySelector('#close-project-modal');
+export const closeTaskBtn = document.querySelector("#close-task-modal");
+export const projectModal = document.querySelector("#project-modal");
+export const taskModal = document.querySelector("#task-modal");
 
 export const taskForm = document.querySelector("#task-form");
 
+export const folderList = document.querySelector("#folderList")
 export const sidebar = document.querySelector("#sidebar");
 export const createNewTaskBtn = document.querySelector("#addTask");
 
@@ -27,9 +30,6 @@ export const tabName = document.getElementById("project-tab-name");
 export const tasksGrid = document.getElementById("tasks-grid");
 
 
-export const folderList = document.createElement('div');
-folderList.className = "folderList";
-sidebar.appendChild(folderList);
 
 
 export const folderNameInput = document.getElementById('folderNameForm');
@@ -93,7 +93,7 @@ export function renderTaskObj(task){
 
         let deleteBtn = document.createElement('button');
         deleteBtn.className = 'deleteBtn';
-        deleteBtn.innerText = "DELETE";
+        deleteBtn.innerText = "X";
         taskInfo.appendChild(deleteBtn);
 
         deleteBtn.addEventListener("click", function(){
@@ -106,12 +106,16 @@ export function renderTaskObj(task){
         }
 
     })
-
+completeButton.checked = task.isCompleted;
     completeButton.addEventListener('change', function(){
+         task.isCompleted = this.checked;
+         completeButton.checked = task.isCompleted;
+
             if (this.checked){
                 taskInfo.style.backgroundColor = "#91a0ff58";
-                taskInfo.appendChild(completeTag); 
                 taskInfo.appendChild(completeButton);
+                taskInfo.appendChild(completeTag); 
+
             } else {
                 taskInfo.style.backgroundColor = "#1e1e1e";
                 taskInfo.removeChild(completeTag); 
@@ -120,17 +124,12 @@ export function renderTaskObj(task){
 
        };
 
-export function displayCurrentFolder(folderName) {
 
-      console.log("Clicked folder:", folderName);
-    console.log("All tasks:", tasksArray);
+
+export function displayCurrentFolder(folderName) {
 
     tasksGrid.replaceChildren();
     const filteredTasks = tasksArray.filter((task) => {
-
-
-console.log("Task folder:", task.project);
-        console.log("Match?", task.project === folderName);
 
         return task.project === folderName;
     });
@@ -141,18 +140,5 @@ console.log("Task folder:", task.project);
 
     tabName.textContent = folderName;
 };
-/*
 
 
-        return (
-            tasksArray.project === folderName && 
-            tasksArray.isCompleted === false
-        ); 
-    });
-    filteredTasks.forEach((task) => renderTaskObj(task));
-    tabName.textContent = folderName;
-    // highlightFolder(folderName);
-    // if (filteredTasks.length === 0) {
-     //   tasksGrid.append(emptyFolderNewTaskBtn);
-    // }
-*/

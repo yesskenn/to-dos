@@ -1,4 +1,4 @@
-import { renderTaskObj, folderList, displayCurrentFolder } from "./DOM.js";
+import { displayCurrentFolder } from "./DOM.js";
 
 export const projectFolders = [];
 
@@ -10,8 +10,8 @@ export const projectFolders = [];
 }
 }
 
-export const defaultFolder = createFolder("Default Folder");
-console.log(defaultFolder);
+export const defaultFolder = createFolder("default");
+projectFolders.push(defaultFolder);
 
 
 export function addNewFolder(){
@@ -25,16 +25,15 @@ export function addNewFolder(){
         //add as sidebar option // render folder button
 
         let folderTabLink = document.createElement('button');
-
-        folderTabLink.textContent = foldie.folderName;
-        folderTabLink.className = 'folderTabLink';
-        folderList.appendChild(folderTabLink);
         
 
-   
+        folderTabLink.textContent = foldie.folderName;
+        folderTabLink.className = 'project-buttons';
+        folderList.appendChild(folderTabLink);
+
 
         folderTabLink.addEventListener("click", () => {
-            displayCurrentFolder(foldie.folderName);
+        displayCurrentFolder(foldie.folderName);
     });
 
 
@@ -42,4 +41,4 @@ export function addNewFolder(){
 };
 
 
-   
+// completedBtn.addEventListener("click", () => displayCompletedFolder());

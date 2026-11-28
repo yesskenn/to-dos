@@ -51,22 +51,37 @@
             <button class="menu-button open-form-btn" data-target="#task-form" id="addTask">Add Task</button>
             <button class="menu-button" id="side-completed">Completed</button>
             <button class="menu-button" id="side-allTasks">All Tasks</button>
+            <button class="menu-button" id="new-project" data-target="#new-project-form">New Project</button>
             
-            <button class="menu-button open-form-btn" id="new-project" data-target="#new-project-form">New Project</button>
-                    <button class="project-buttons" id="default-project">Default</button>
+            <div class="folderList" id="folderList">
+            <button class="project-buttons" id="default-project">default</button>
+            </div>
                  
-       
-            <form id="new-project-form" hidden>
-                <label for="folderNameForm">New Folder Name 
+    </div>
+
+     </div>
+ 
+ <div class="projects-tab" id="projects-tab">
+    <h2 id="project-tab-name">Default</h2>
+    <div class="tasks-grid" id="tasks-grid"> </div>
+
+    
+       <div class="modal" id="project-modal">
+             <span class="close-modal" id="close-project-modal">X</span>
+
+            <form id="new-project-form" class="modal-content" hidden>
+                <label for="folderNameForm">New Folder Name
                     <input type="text" name="folderNameForm" id="folderNameForm"/>
                 </label>
                 <input type="submit" class="submit-btn" id="submit-folder" value="Enter"/>
             </form>
-        </div>
+            </div>
+        
 
-         <div class="task" id="default-task-form">
-                <h3>Task Title</h3>
-                <form id="task-form" class="task-form" hidden>
+         <div class="modal" id="task-modal">
+              <span class="close-modal" id="close-task-modal">X</span>
+
+                <form id="task-form" class="task-form modal-content" hidden>
                     <label for="taskTitle">Task Name
                         <input type="text" name="taskTitle" id="taskTitle"/>
                     </label>
@@ -92,18 +107,8 @@
                 </form>
                
             </div>
-    </div>
 
-     
- 
- <div class="projects-tab" id="projects-tab">
-    <h2 id="project-tab-name">Default</h2>
-        <div class="tasks-grid" id="tasks-grid"> 
-        </div>
 </div>
-    
-
-
 
     <footer><p>BY YESSI KENNEY &copy; 2026</p>
     <p>

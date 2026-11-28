@@ -70,7 +70,7 @@ body {
   background-color: #1e1e1e;
   color: #c1c1c1;
   display: grid;
-  grid-template-columns: 30vw 1fr;
+  grid-template-columns: 25vw 1fr;
   grid-template-rows: 10vh 1fr 10vh;
   gap: 1.2em;
   grid-template-areas: 
@@ -98,8 +98,12 @@ h1{
 footer{
     grid-area: foot;
     width: 100%;
-    border: solid 2px azure;
     padding: 1em;
+      box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.2) 0px 3px 7px -3px;
+    padding: 1em;
+    margin: 0 auto;
+    align-content: center;
+    justify-items: center;
    
     
 }
@@ -107,15 +111,13 @@ header{
     grid-area: head;
     width: 100%;
     display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(3, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(1, 1fr));
       grid-template-rows: 1fr;
     grid-template-areas:
-    "title nav";
-    border: solid 1px green;
+    "title";
     box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.2) 0px 3px 7px -3px;
     padding: 1em;
-    align-items: center;
-    justify-content: center;
+    
     margin: 0 auto;
     
 }
@@ -176,12 +178,12 @@ header{
 }
 
 .task{
-    border: solid 1px purple;
+    border: solid 2px #dadada;
     border-radius: 0.4em;
     gap: 0.5em;
     display: grid;
     grid-template-rows: 1fr auto;
-    box-shadow: 6px 6px 0 rgb(198, 98, 231);
+    box-shadow: 6px 6px 0 rgb(22, 33, 37);
 	max-width: 100%;
     height: auto;
 	padding: .4rem 1rem .2rem;
@@ -247,12 +249,11 @@ select{
     text-align: center;
     color: #ebebeb;
     box-shadow:  
-    0.8em 0.29em rgb(51, 112, 153),
-      0.6em 0.3em rgb(51, 112, 147) inset;
-
-
+    0.8em 0.29em rgb(39, 87, 118),
+      0.6em 0.3em rgb(39, 87, 118) inset;
 
 }
+
 .submit-btn{
     border: solid 2px white;
     border-radius: 0.4em;
@@ -265,8 +266,57 @@ select{
 
 }
 
-
-#default-task-form {
-    display: none;
+.project-buttons {
+    border: solid 2px white;
+    color: #ebebeb;
+    border-radius: 0.4em;
+    padding: 8px 12px;
+    background-color: rgb(22, 33, 37);
+    transition: 0.3s;
 }
 
+.project-buttons:hover {
+    background-color: rgb(22, 33, 37);
+    box-shadow: 0 0 0 5px rgb(39, 87, 118);
+
+}
+.modal {
+    position: absolute;
+    z-index: 1;
+    left: 20%;
+    top: 10%;
+    width: 50vh;
+    background-color: rgb(22,33,37); /* Fallback color */
+    background-color: rgba(42, 46, 48, 0.7); /* Black w/ opacity */
+    transition: 0.2s;
+    margin: 0 auto;
+      border-radius: 0.4em;
+
+}
+
+.modal-content {
+  margin: 25% auto; /* 15% from the top and centered */
+  padding: 20px;
+  width: 80%;
+  border: solid 1px azure;
+  border-radius: 0.4em;
+  background-color: rgb(22,33,37); /* Could be more or less, depending on screen size */
+}
+
+/* The Close Button */
+.close-modal {
+    display: none;
+  color: #aaa;
+  font-size: 1em;
+  font-weight: bold;
+  padding: 8px 12px;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+  color: azure;
+  text-decoration: none;
+  cursor: pointer;
+   background-color: rgb(22, 33, 37);
+    box-shadow: 0 0 0 5px rgb(39, 87, 118);
+}

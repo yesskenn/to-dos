@@ -1,5 +1,5 @@
 import "./styles.css";
-import { tasksGrid, taskForm, sidebar, createNewTaskBtn, newProjectBtn, newProjectForm, foldersDropDown, folderNameInput, renderTaskObj } from "./DOM.js";
+import { tasksGrid, taskForm, taskModal, projectModal, closeProjectBtn, closeTaskBtn, createNewTaskBtn, newProjectBtn, newProjectForm, foldersDropDown, folderNameInput, renderTaskObj, sideCompleted, sideAllTasks } from "./DOM.js";
 import { projectFolders, createFolder, addNewFolder } from "./project-tab-logic.js"
 
 export const tasksArray = [];
@@ -39,15 +39,15 @@ console.log(tasksArray);
 
 
 createNewTaskBtn.addEventListener("click", () => {
-    taskForm.style.display = "flex";
-    sidebar.appendChild(taskForm);
+    taskModal.style.display = "block";
+    closeTaskBtn.style.display = "block";
+    taskForm.style.display = "block";
     taskForm.reset();
 
 })
 
-const submitTaskButton = document.querySelector("#submit-task")
 
-submitTaskButton.addEventListener("click", (e) => {
+taskForm.addEventListener("submit", (e) => {
   e.preventDefault();
     const newUserTask = createTask(
         document.getElementById('taskTitle').value,
@@ -62,7 +62,7 @@ submitTaskButton.addEventListener("click", (e) => {
 tasksArray.push(newUserTask);
 renderTask(newUserTask);
 updateTaskId();
- taskForm.style.display = "none";
+taskModal.style.display = "none";
 
 });
 
@@ -81,10 +81,23 @@ updateTaskId();
 //adding a new project folder
 
 newProjectBtn.addEventListener("click", () => {
-    newProjectForm.style.display = "inline";
-    document.getElementById('new-project-form').reset();
+    projectModal.style.display = "block";
+    closeProjectBtn.style.display = "flex";
+    newProjectForm.style.display = "block";
+    newProjectForm.reset();
 
 })
+
+closeTaskBtn.addEventListener("click", () => {
+      taskModal.style.display = "none";
+
+});
+
+closeProjectBtn.addEventListener("click", () => {
+    projectModal.style.display = "none";
+});
+
+
 
 
 newProjectForm.addEventListener("submit", (e) => {
@@ -103,7 +116,7 @@ newProjectForm.addEventListener("submit", (e) => {
     foldersDropDown.appendChild(newOption);
 
     console.log(projectFolders);
-    newProjectForm.style.display = "none";
+    projectModal.style.display = "none";
 
     });
 
@@ -111,7 +124,23 @@ newProjectForm.addEventListener("submit", (e) => {
 
 
 
-// headerViewAllTasksBtn.addEventListener("click", () => createFolderObj());
 
-// completedBtn.addEventListener("click", () => displayCompletedFolder());
+
+ function displayTasks(taskList){
+    tasksGrid.replaceChildren();
+    taskList.forEach(task => renderTaskObj(task));
+}
+
+ const completedTasks = tasksArray.filter(
+    task => task.isCompleted === true
+);
+
+sideCompleted.addEventListener("click", () => {
+   const completedTasks = tasksArray.filter(
+        task => task.isCompleted === true
+    );
+    displayTasks(completedTasks);
+
+  });
+sideAllTasks.addEventListener("click", () => displayTasks(tasksArray));
 
