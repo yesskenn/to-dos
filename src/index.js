@@ -1,7 +1,7 @@
 import "./styles.css";
 import { tasksGrid, taskForm, taskModal, projectModal, closeProjectBtn, closeTaskBtn, createNewTaskBtn, newProjectBtn, newProjectForm, foldersDropDown, folderNameInput, renderTaskObj, sideCompleted, sideAllTasks } from "./DOM.js";
 import { projectFolders, createFolder, addNewFolder } from "./project-tab-logic.js"
-
+import { saveTasks } from "./localStorage.js"
 export const tasksArray = [];
 function createTask(title, notes, dueDate, priority, project, id, isCompleted){
   return {
@@ -61,6 +61,7 @@ taskForm.addEventListener("submit", (e) => {
     )
 tasksArray.push(newUserTask);
 renderTask(newUserTask);
+saveTasks()
 updateTaskId();
 taskModal.style.display = "none";
 
@@ -140,6 +141,7 @@ sideCompleted.addEventListener("click", () => {
         task => task.isCompleted === true
     );
     displayTasks(completedTasks);
+    saveTasks();
 
   });
 sideAllTasks.addEventListener("click", () => displayTasks(tasksArray));
